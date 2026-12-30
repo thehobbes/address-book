@@ -1,22 +1,73 @@
 <!doctype html>
 <html lang="en">
-    
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contacts</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
 
-  <body>
-    <div class="app">
-      <aside class="sidebar">
-        <!-- Header ("Contacts" + add button) and scrollable list go here -->
-      </aside>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-      <main class="detail">
-        <!-- First/Last name fields, Email list, and bottom action bar go here -->
-      </main>
-    </div>
-  </body>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <!-- Header ("Contacts" + add button) and scrollable list go here -->
+    </aside>
+
+    <main class="detail">
+      <form class="contact-form" novalidate>
+        <div class="form-fields">
+          <div class="name-row">
+            <div class="field-group">
+              <label for="first-name">First Name</label>
+              <input id="first-name" name="first_name" type="text" value="Craggy" required />
+            </div>
+
+            <div class="field-group">
+              <label for="last-name">Last Name</label>
+              <input id="last-name" name="last_name" type="text" value="Bramble" required />
+            </div>
+          </div>
+
+          <div class="email-section">
+            <label>Email</label>
+            <ul class="email-list">
+              <li class="email-row">
+                <span class="email-text">craggy.bramble@gmail.com</span>
+                <button type="button" class="btn-remove-email" aria-label="Remove email">
+                  −
+                </button>
+              </li>
+              <li class="email-row">
+                <span class="email-text">cbramble@marcham.com</span>
+                <button type="button" class="btn-remove-email" aria-label="Remove email">
+                  −
+                </button>
+              </li>
+              <li class="email-row">
+                <span class="email-text">craggy3029@yahoo.com</span>
+                <button type="button" class="btn-remove-email" aria-label="Remove email">
+                  −
+                </button>
+              </li>
+            </ul>
+
+            <button type="button" class="btn-add-email">
+              <span class="plus-icon">+</span> add email
+            </button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-delete">Delete</button>
+          <div class="action-bar-right">
+            <button type="button" class="btn btn-cancel">Cancel</button>
+            <button type="submit" class="btn btn-save">Save</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+
 </html>
