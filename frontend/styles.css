@@ -225,6 +225,22 @@ body {
     color: #888;
 }
 
+@keyframes email-flash {
+    0% {
+        background-color: rgba(86, 150, 245, 0.28);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.email-row.is-new .email-text {
+    padding: 0 4px;
+    margin: 0 -4px;
+    border-radius: 2px;
+    animation: email-flash 2s ease-out;
+}
+
 .btn-remove-email,
 .btn-undo-email {
     width: 22px;
@@ -244,7 +260,6 @@ body {
     background-color: var(--danger);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s ease;
 }
 
 .email-row:hover .btn-remove-email,
@@ -395,12 +410,15 @@ body {
 
 .toast-container {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
     z-index: 200;
+    pointer-events: none;
 }
 
 .toast {
@@ -410,6 +428,14 @@ body {
     padding: 10px 14px;
     border-radius: 4px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.toast.is-fading {
+    opacity: 0;
+    transform: translateY(6px);
 }
 
 

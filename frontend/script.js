@@ -57,6 +57,7 @@ const state = {
     confirmedDuplicateNameKey: null,
     confirmedSharedEmails: [],
     pendingModal: null,
+    highlightedEmailIndex: null,
 };
 
 const elements = {
@@ -165,6 +166,7 @@ function resetDraftFromSelection() {
     state.emailError = "";
     state.confirmedDuplicateNameKey = null;
     state.confirmedSharedEmails = [];
+    state.highlightedEmailIndex = null;
 }
 
 function isDirty() {
@@ -193,6 +195,10 @@ function showToast(message) {
     toast.setAttribute("role", "status");
     toast.textContent = message;
     elements.toastContainer.appendChild(toast);
+
+    window.setTimeout(() => {
+        toast.classList.add("is-fading");
+    }, 2400);
 
     window.setTimeout(() => {
         toast.remove();
@@ -280,11 +286,14 @@ function renderEmailList() {
     if (!state.draft) return;
 
     state.draft.emails.forEach((entry, index) => {
-        const li = document.createElement("li");
-        li.className = "email-row";
-        if (entry.pendingDelete) {
-            li.classList.add("pending-delete");
-        }
+    const li = document.createElement("li");
+    li.className = "email-row";
+    if (entry.pendingDelete) {
+        li.classList.add("pending-delete");
+    }
+    if (index === state.highlightedEmailIndex) {
+        li.classList.add("is-new");
+    }
 
         const span = document.createElement("span");
         span.className = "email-text";
@@ -429,6 +438,18 @@ function enterEditMode() {
     elements.firstName.focus();
 }
 
+function appendNewEmailToDraft(normalized) {
+    state.draft.emails.push({ address: normalized, pendingDelete: false });
+    state.highlightedEmailIndex = state.draft.emails.length - 1;
+    state.isAddingEmail = false;
+    state.emailError = "";
+    renderEmailList();
+    warningBanner.textContent = state.warning;
+    emailErrorEl.textContent = "";
+    elements.saveBtn.disabled = !isDirty();
+    state.highlightedEmailIndex = null;
+}
+
 function commitNewEmail() {
     const input = elements.emailList.querySelector(".email-add-input");
     if (!input || !state.draft) return;
@@ -468,30 +489,22 @@ function commitNewEmail() {
             onConfirm: () => {
                 state.confirmedSharedEmails.push(normalized);
                 state.warning = `${normalized} is also used by another contact.`;
-                state.draft.emails.push({ address: normalized, pendingDelete: false });
-                state.isAddingEmail = false;
-                state.emailError = "";
-                renderEmailList();
-                warningBanner.textContent = state.warning;
-                emailErrorEl.textContent = "";
-                elements.saveBtn.disabled = !isDirty();
-                showToast("Email added to draft");
+                appendNewEmailToDraft(normalized);
             },
         });
         return;
     }
 
-    state.draft.emails.push({ address: normalized, pendingDelete: false });
-    state.isAddingEmail = false;
-    state.emailError = "";
-    renderEmailList();
-    emailErrorEl.textContent = "";
-    elements.saveBtn.disabled = !isDirty();
-    showToast("Email added to draft");
+    appendNewEmailToDraft(normalized);
+}
+
+function formatContactName(firstName, lastName) {
+    return `${firstName} ${lastName}`.trim() || "Contact";
 }
 
 function persistDraft(firstName, lastName, activeEmails) {
     const hadPendingDeletes = state.draft.emails.some((e) => e.pendingDelete);
+    const fullName = formatContactName(firstName, lastName);
 
     if (state.mode === "create") {
         const newContact = {
@@ -505,7 +518,7 @@ function persistDraft(firstName, lastName, activeEmails) {
         state.mode = "view";
         resetDraftFromSelection();
         render();
-        showToast("Contact created");
+        showToast(`${fullName} created!`);
         return;
     }
 
@@ -522,7 +535,11 @@ function persistDraft(firstName, lastName, activeEmails) {
     state.mode = "view";
     resetDraftFromSelection();
     render();
-    showToast(hadPendingDeletes ? "Changes saved and emails removed" : "Contact updated");
+    showToast(
+        hadPendingDeletes
+            ? `${fullName} saved and emails removed!`
+            : `${fullName} updated!`
+    );
 }
 
 function handleSave(event) {
@@ -580,6 +597,7 @@ function handleDelete() {
 
     const targetId = state.draft.id;
     const targetName = `${state.draft.first_name} ${state.draft.last_name}`.trim();
+    const deletedName = formatContactName(state.draft.first_name, state.draft.last_name);
 
     openModal({
         title: "Delete contact?",
@@ -602,7 +620,7 @@ function handleDelete() {
             state.mode = "view";
             resetDraftFromSelection();
             render();
-            showToast("Contact deleted");
+            showToast(`${deletedName} deleted!`);
         },
     });
 }
@@ -620,7 +638,7 @@ function handleSeedReset() {
             state.mode = "view";
             resetDraftFromSelection();
             render();
-            showToast("Mock contacts restored");
+            showToast("Mock contacts restored!");
         },
     });
 }
