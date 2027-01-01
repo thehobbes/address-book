@@ -11,53 +11,44 @@
 <script src="script.js" defer></script>
 
 <body>
-  <div class="app">
+  <div class="app app--view">
     <aside class="sidebar">
       <div class="sidebar-header">
         <h1>Contacts</h1>
-        <button type="button" class="btn-add-contact" aria-label="Add contact">+</button>
+        <div class="sidebar-actions">
+          <button type="button" class="btn-seed-mock" aria-label="Reset mock contacts" title="Reset mock contacts">↻</button>
+          <button type="button" class="btn-add-contact" aria-label="Add contact">+</button>
+        </div>
       </div>
 
       <ul class="contact-list"></ul>
     </aside>
 
     <main class="detail">
+      <div class="empty-state" hidden>
+        <p>Hmmm contacts looks empty. Add a contact now!</p>
+        <button type="button" class="btn btn-save btn-empty-add">Add Contact</button>
+      </div>
+
       <form class="contact-form" novalidate>
         <div class="form-fields">
           <div class="name-row">
             <div class="field-group">
               <label for="first-name">First Name</label>
-              <input id="first-name" name="first_name" type="text" value="Craggy" required />
+              <input id="first-name" name="first_name" type="text" required />
+              <p class="view-value" id="first-name-view"></p>
             </div>
 
             <div class="field-group">
               <label for="last-name">Last Name</label>
-              <input id="last-name" name="last_name" type="text" value="Bramble" required />
+              <input id="last-name" name="last_name" type="text" required />
+              <p class="view-value" id="last-name-view"></p>
             </div>
           </div>
 
           <div class="email-section">
             <label>Email</label>
-            <ul class="email-list">
-              <li class="email-row">
-                <span class="email-text">craggy.bramble@gmail.com</span>
-                <button type="button" class="btn-remove-email" aria-label="Remove email">
-                  −
-                </button>
-              </li>
-              <li class="email-row">
-                <span class="email-text">cbramble@marcham.com</span>
-                <button type="button" class="btn-remove-email" aria-label="Remove email">
-                  −
-                </button>
-              </li>
-              <li class="email-row">
-                <span class="email-text">craggy3029@yahoo.com</span>
-                <button type="button" class="btn-remove-email" aria-label="Remove email">
-                  −
-                </button>
-              </li>
-            </ul>
+            <ul class="email-list"></ul>
 
             <button type="button" class="btn-add-email">
               <span class="plus-icon">+</span> add email
@@ -69,12 +60,26 @@
           <button type="button" class="btn btn-delete">Delete</button>
           <div class="action-bar-right">
             <button type="button" class="btn btn-cancel">Cancel</button>
+            <button type="button" class="btn btn-edit">Edit</button>
             <button type="submit" class="btn btn-save">Save</button>
           </div>
         </div>
       </form>
     </main>
   </div>
+
+  <div class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-delete modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" aria-live="polite" aria-atomic="false"></div>
 </body>
 
 </html>
